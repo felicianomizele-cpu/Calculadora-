@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Calculadora Pro | Design Moderno</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+        background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    /* Container principal com efeito glassmorphism */
+    .calculator-container {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 48px;
+        padding: 24px;
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .calculadora {
+        background: #0f0f1a;
+        border-radius: 36px;
+        padding: 24px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 500;
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+        background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 20px;
+    }
+
+    /* Display profissional */
+    .display-wrapper {
+        background: #1a1a2e;
+        border-radius: 28px;
+        padding: 8px 20px;
+        margin-bottom: 28px;
+        box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    #display {
+        width: 100%;
+        height: 80px;
+        font-size: 3rem;
+        font-weight: 400;
+        text-align: right;
+        background: transparent;
+        border: none;
+        color: #f1f5f9;
+        font-family: 'Segoe UI', 'Courier New', monospace;
+        letter-spacing: 2px;
+        outline: none;
+        padding: 0;
+    }
+
+    #display:disabled {
+        background: transparent;
+        opacity: 1;
+    }
+
+    /* Grade de botões refinada */
+    .botoes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 72px;
+        font-size: 1.6rem;
+        font-weight: 500;
+        border: none;
+        border-radius: 24px;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        font-family: inherit;
+        background: #252536;
+        color: #e2e8f0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    button:active {
+        transform: scale(0.96);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Botões numéricos */
+    .num {
+        background: #2d2d42;
+        color: #f8fafc;
+        font-weight: 500;
+    }
+
+    .num:hover {
+        background: #3a3a55;
+    }
+
+    /* Operadores */
+    .op {
+        background: #f59e0b;
+        color: #0f0f1a;
+        font-weight: 600;
+        box-shadow: 0 4px 8px rgba(245, 158, 11, 0.2);
+    }
+
+    .op:hover {
+        background: #fbbf24;
+    }
+
+    /* Botão igual especial */
+    .igual {
+        background: #10b981;
+        color: white;
+        font-weight: 700;
+        font-size: 1.8rem;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .igual:hover {
+        background: #34d399;
+    }
+
+    /* Botão limpar e funções */
+    .limpar {
+        background: #ef4444;
+        color: white;
+        font-weight: 600;
+    }
+
+    .limpar:hover {
+        background: #f87171;
+    }
+
+    /* Botão especial para funções avançadas */
+    .func {
+        background: #6366f1;
+        color: white;
+        font-size: 1.3rem;
+    }
+
+    .func:hover {
+        background: #818cf8;
+    }
+
+    /* Botão de backspace */
+    .backspace {
+        background: #475569;
+        font-size: 1.5rem;
+    }
+
+    /* Responsividade para dispositivos móveis */
+    @media (max-width: 480px) {
+        .calculator-container {
+            padding: 12px;
+        }
+        
+        .calculadora {
+            padding: 18px;
+        }
+        
+        button {
+            height: 65px;
+            font-size: 1.4rem;
+        }
+        
+        #display {
+            height: 70px;
+            font-size: 2.5rem;
+        }
+        
+        .botoes {
+            gap: 10px;
+        }
+    }
+
+    /* Efeito de foco e acessibilidade */
+    button:focus-visible {
+        outline: 2px solid #fbbf24;
+        outline-offset: 2px;
+    }
+
+    /* Animações sutis */
+    @keyframes pulse {
+        0% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+
+    .resultado-animado {
+        animation: pulse 0.2s ease;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator-container">
+    <div class="calculadora">
+        <h2>⚡ CALCULADORA PRO</h2>
+
+        <div class="display-wrapper">
+            <input type="text" id="display" disabled value="0">
+        </div>
+
+        <div class="botoes">
+            <!-- Linha 1: Funções avançadas -->
+            <button class="limpar" onclick="calc.clear()">AC</button>
+            <button class="backspace func" onclick="calc.backspace()">⌫</button>
+            <button class="op" onclick="calc.adicionar('/')">÷</button>
+            <button class="op" onclick="calc.adicionar('*')">×</button>
+
+            <!-- Linha 2 -->
+            <button class="num" onclick="calc.adicionar('7')">7</button>
+            <button class="num" onclick="calc.adicionar('8')">8</button>
+            <button class="num" onclick="calc.adicionar('9')">9</button>
+            <button class="op" onclick="calc.adicionar('-')">−</button>
+
+            <!-- Linha 3 -->
+            <button class="num" onclick="calc.adicionar('4')">4</button>
+            <button class="num" onclick="calc.adicionar('5')">5</button>
+            <button class="num" onclick="calc.adicionar('6')">6</button>
+            <button class="op" onclick="calc.adicionar('+')">+</button>
+
+            <!-- Linha 4 -->
+            <button class="num" onclick="calc.adicionar('1')">1</button>
+            <button class="num" onclick="calc.adicionar('2')">2</button>
+            <button class="num" onclick="calc.adicionar('3')">3</button>
+            <button class="func" onclick="calc.raiz()">√</button>
+
+            <!-- Linha 5 -->
+            <button class="num" onclick="calc.adicionar('0')">0</button>
+            <button class="num" onclick="calc.adicionar('.')">.</button>
+            <button class="func" onclick="calc.percentagem()">%</button>
+            <button class="func" onclick="calc.potencia()">x²</button>
+
+            <!-- Linha 6: Botão igual ocupa melhor espaço -->
+            <button class="func" onclick="calc.inverterSinal()">±</button>
+            <button class="func" onclick="calc.umSobreX()">1/x</button>
+            <button class="igual" onclick="calc.calcular()" style="grid-column: span 2;">=</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Calculadora profissional com tratamento de erros, histórico temporário e melhorias
+    class CalculadoraPro {
+        constructor(displayElement) {
+            this.display = displayElement;
+            this.ultimoResultado = null;
+            this.expressaoAnterior = '';
+            this.iniciarDisplay();
+        }
+
+        iniciarDisplay() {
+            if (!this.display.value || this.display.value === 'Erro') {
+                this.display.value = '0';
+            }
+        }
+
+        // Atualiza display com validação
+        atualizarDisplay(valor) {
+            this.display.value = valor || '0';
+            this.animarDisplay();
+        }
+
+        animarDisplay() {
+            this.display.classList.add('resultado-animado');
+            setTimeout(() => {
+                this.display.classList.remove('resultado-animado');
+            }, 200);
+        }
+
+        // Adicionar valor com prevenção de múltiplos zeros e pontos
+        adicionar(valor) {
+            let atual = this.display.value;
+            
+            // Se o display mostra 'Erro' ou '0' limpo antes de adicionar números
+            if (atual === 'Erro' || atual === '0') {
+                if (valor === '.' || valor === '0') {
+                    if (valor === '.') this.display.value = '0.';
+                    else this.display.value = '0';
+                } else {
+                    this.display.value = valor;
+                }
+            } else {
+                // Evita múltiplos pontos decimais no mesmo número
+                if (valor === '.') {
+                    const partes = atual.split(/[\+\-\*\/]/);
+                    const ultimoNumero = partes[partes.length - 1];
+                    if (ultimoNumero.includes('.')) return;
+                }
+                // Evita operadores consecutivos
+                if (['+', '-', '*', '/'].includes(valor)) {
+                    const ultimoChar = atual[atual.length - 1];
+                    if (['+', '-', '*', '/'].includes(ultimoChar)) {
+                        // Substitui o último operador
+                        this.display.value = atual.slice(0, -1) + valor;
+                        return;
+                    }
+                }
+                this.display.value += valor;
+            }
+        }
+
+        limpar() {
+            this.display.value = '0';
+            this.expressaoAnterior = '';
+        }
+
+        backspace() {
+            let atual = this.display.value;
+            if (atual === 'Erro' || atual.length <= 1) {
+                this.display.value = '0';
+            } else {
+                this.display.value = atual.slice(0, -1);
+                if (this.display.value === '') this.display.value = '0';
+            }
+        }
+
+        calcular() {
+            try {
+                let expressao = this.display.value;
+                // Substitui símbolos visuais por operadores JS
+                let expressaoCalc = expressao.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+                
+                // Validação: evitar expressões vazias ou inválidas
+                if (!expressaoCalc.trim() || /[+\-*/]$/.test(expressaoCalc)) {
+                    throw new Error('Expressão incompleta');
+                }
+                
+                // Usa Function para mais segurança que eval, mas mantendo compatibilidade
+                let resultado = Function('"use strict";return (' + expressaoCalc + ')')();
+                
+                // Verifica se o resultado é um número válido
+                if (isNaN(resultado) || !isFinite(resultado)) {
+                    throw new Error('Resultado inválido');
+                }
+                
+                // Arredondamento para evitar decimais excessivos
+                resultado = parseFloat(resultado.toFixed(8));
+                this.expressaoAnterior = expressao;
+                this.ultimoResultado = resultado;
+                this.atualizarDisplay(String(resultado));
+                
+            } catch (error) {
+                this.display.value = 'Erro';
+                setTimeout(() => {
+                    if (this.display.value === 'Erro') this.display.value = '0';
+                }, 1200);
+            }
+        }
+
+        raiz() {
+            try {
+                let valor = this.obterValorAtual();
+                if (valor < 0) {
+                    this.display.value = 'Erro (√ neg)';
+                    setTimeout(() => this.limpar(), 1000);
+                    return;
+                }
+                let resultado = Math.sqrt(valor);
+                resultado = parseFloat(resultado.toFixed(8));
+                this.atualizarDisplay(String(resultado));
+            } catch {
+                this.display.value = 'Erro';
+            }
+        }
+
+        potencia() {
+            try {
+                let valor = this.obterValorAtual();
+                let resultado = Math.pow(valor, 2);
+                resultado = parseFloat(resultado.toFixed(8));
+                this.atualizarDisplay(String(resultado));
+            } catch {
+                this.display.value = 'Erro';
+            }
+        }
+
+        percentagem() {
+            try {
+                let valor = this.obterValorAtual();
+                let resultado = valor / 100;
+                resultado = parseFloat(resultado.toFixed(8));
+                this.atualizarDisplay(String(resultado));
+            } catch {
+                this.display.value = 'Erro';
+            }
+        }
+
+        inverterSinal() {
+            try {
+                let valor = this.obterValorAtual();
+                let resultado = -valor;
+                this.atualizarDisplay(String(resultado));
+            } catch {
+                this.display.value = 'Erro';
+            }
+        }
+
+        umSobreX() {
+            try {
+                let valor = this.obterValorAtual();
+                if (valor === 0) {
+                    this.display.value = 'Erro (div/0)';
+                    setTimeout(() => this.limpar(), 1000);
+                    return;
+                }
+                let resultado = 1 / valor;
+                resultado = parseFloat(resultado.toFixed(8));
+                this.atualizarDisplay(String(resultado));
+            } catch {
+                this.display.value = 'Erro';
+            }
+        }
+
+        // Obtém o valor atual do display para operações unárias
+        obterValorAtual() {
+            let expressao = this.display.value;
+            // Se a expressão for complexa, tenta avaliar antes da operação unária
+            if (expressao.includes('+') || expressao.includes('-') || expressao.includes('*') || expressao.includes('/') || expressao.includes('×') || expressao.includes('÷')) {
+                // Avalia a expressão para obter o número atual
+                try {
+                    let expressaoCalc = expressao.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+                    let resultadoTemp = Function('"use strict";return (' + expressaoCalc + ')')();
+                    if (isNaN(resultadoTemp) || !isFinite(resultadoTemp)) throw new Error();
+                    return parseFloat(resultadoTemp);
+                } catch {
+                    return 0;
+                }
+            }
+            let num = parseFloat(expressao);
+            return isNaN(num) ? 0 : num;
+        }
+    }
+
+    // Inicialização da calculadora
+    const displayElement = document.getElementById("display");
+    const calc = new CalculadoraPro(displayElement);
+
+    // Tratamento de teclado físico (melhoria profissional)
+    document.addEventListener('keydown', (event) => {
+        const tecla = event.key;
+        
+        // Números e operadores básicos
+        if (/[0-9]/.test(tecla)) {
+            event.preventDefault();
+            calc.adicionar(tecla);
+        }
+        else if (tecla === '.') {
+            event.preventDefault();
+            calc.adicionar('.');
+        }
+        else if (tecla === '+' || tecla === '-') {
+            event.preventDefault();
+            calc.adicionar(tecla);
+        }
+        else if (tecla === '*') {
+            event.preventDefault();
+            calc.adicionar('*');
+        }
+        else if (tecla === '/') {
+            event.preventDefault();
+            calc.adicionar('/');
+        }
+        else if (tecla === 'Enter' || tecla === '=') {
+            event.preventDefault();
+            calc.calcular();
+        }
+        else if (tecla === 'Escape' || tecla === 'Delete') {
+            event.preventDefault();
+            calc.limpar();
+        }
+        else if (tecla === 'Backspace') {
+            event.preventDefault();
+            calc.backspace();
+        }
+        else if (tecla === '%') {
+            event.preventDefault();
+            calc.percentagem();
+        }
+        else if (tecla === 'r' || tecla === 'R') {
+            event.preventDefault();
+            calc.raiz();
+        }
+    });
+
+    // Prevenir submissão de formulário e refresh acidental
+    window.addEventListener('beforeunload', () => {});
+</script>
+</body>
+</html>
